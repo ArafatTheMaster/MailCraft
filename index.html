@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MailCraft — Drag &amp; Drop Email Builder</title>
+  <meta name="description" content="Free, client-side drag-and-drop email template builder. Exports HTML, MJML, JSON and plain text.">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header id="toolbar">
+    <button type="button" class="icon only-small" data-action="drawer" title="Widgets and settings" aria-label="Widgets and settings">☰</button>
+    <div class="group">
+      <button type="button" class="icon" id="undo" data-action="undo" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button>
+      <button type="button" class="icon" id="redo" data-action="redo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo">↷</button>
+    </div>
+    <div class="title"><b id="doc-title"></b><small id="save-state">Autosave on</small></div>
+    <div class="seg devices" role="group" aria-label="Preview width">
+      <button type="button" data-device="desktop" class="on">Desktop</button>
+      <button type="button" data-device="tablet">Tablet</button>
+      <button type="button" data-device="mobile">Mobile</button>
+    </div>
+    <div class="group end">
+      <button type="button" class="btn" data-action="templates">Templates</button>
+      <button type="button" class="btn" data-action="studio">Studio</button>
+      <button type="button" class="btn wide-only" data-action="preview">Preview</button>
+      <button type="button" class="btn wide-only" data-action="test">Send test</button>
+      <button type="button" class="btn wide-only" data-action="copy">Copy HTML</button>
+      <button type="button" class="btn primary" data-action="export">Export</button>
+      <details id="more">
+        <summary class="icon" aria-label="More">⋯</summary>
+        <div class="menu">
+          <button type="button" class="narrow-only" data-action="preview">Preview</button>
+          <button type="button" class="narrow-only" data-action="test">Send test</button>
+          <button type="button" class="narrow-only" data-action="copy">Copy HTML</button>
+          <button type="button" data-action="save">Save project (.json)</button>
+          <button type="button" data-action="import">Open project (.json)</button>
+          <button type="button" data-action="theme">Toggle dark / light</button>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <aside id="sidebar" data-panel="widgets">
+    <div class="side-head">
+      <img src="assets/logo.svg" alt="" width="28" height="28">
+      <strong>MailCraft</strong>
+      <button type="button" class="icon" data-action="settings" title="Global theme settings" aria-label="Global theme settings">⚙&#xFE0E;</button>
+    </div>
+    <div class="tabs">
+      <button type="button" data-panel-btn="widgets" class="on">Elements</button>
+      <button type="button" data-panel-btn="blocks">Blocks</button>
+      <button type="button" data-panel-btn="inspector">Settings</button>
+    </div>
+    <div id="widgets-panel">
+      <input type="search" id="search" placeholder="Search widgets…" aria-label="Search widgets">
+      <div id="palette"></div>
+    </div>
+    <div id="blocks-panel"></div>
+    <div id="inspector"></div>
+  </aside>
+
+  <main id="workspace">
+    <div id="stage"><div id="canvas"></div></div>
+  </main>
+
+  <div id="modal" hidden></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <input type="file" id="import-file" accept=".json,application/json" hidden>
+
+  <script src="js/utils.js"></script>
+  <script src="js/widgets.js"></script>
+  <script src="js/widgets-extra.js"></script>
+  <script src="js/model.js"></script>
+  <script src="js/compiler.js"></script>
+  <script src="js/templates.js"></script>
+  <script src="js/templates-bn.js"></script>
+  <script src="js/blocks.js"></script>
+  <script src="js/canvas.js"></script>
+  <script src="js/inspector.js"></script>
+  <script src="js/zip.js"></script>
+  <script src="js/studio.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/studio-ui.js"></script>
+</body>
+</html>
